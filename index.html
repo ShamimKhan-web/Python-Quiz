@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Metadata about the document -->
+    <meta charset="UTF-8" /> <!-- Character encoding -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" /> <!-- Responsive design for mobile devices -->
+    <title>Python Quiz Master</title> <!-- Page title -->
+
+    <!-- Link to external CSS file for styling -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Loader -->
+    <div id="loader-wrapper">
+        <!-- From Uiverse.io by PriyanshuGupta28 -->
+        <div class="ai-matrix-loader">
+            <div class="digit">0</div>
+            <div class="digit">1</div>
+            <div class="digit">0</div>
+            <div class="digit">1</div>
+            <div class="digit">1</div>
+            <div class="digit">0</div>
+            <div class="digit">0</div>
+            <div class="digit">1</div>
+            <div class="glow"></div>
+        </div>
+    </div>
+
+    <!-- Main container for the entire quiz application -->
+    <div class="container">
+
+        <!-- Header section of the page -->
+        <div class="header">
+            <h1>Python Quiz Master</h1> <!-- Main title -->
+            <p>Test your Python knowledge with our comprehensive quiz sets</p> <!-- Subtitle/description -->
+        </div>
+
+        <!-- Timer for the quiz -->
+        <div class="timer-container" id="timer">30:00</div>
+        <!-- Initial time displayed is 30 minutes -->
+
+        <!-- Quiz selector section: buttons to choose difficulty level -->
+        <div class="quiz-selector" id="quizSelector">
+            <button class="quiz-btn active" data-set="basic">Basic Python</button>
+            <button class="quiz-btn" data-set="intermediate">Intermediate Python</button>
+            <button class="quiz-btn" data-set="advanced">Advanced Python</button>
+            <button class="quiz-btn" data-set="expert">Python Expert</button>
+            <!-- data-set attribute stores which quiz set each button represents -->
+        </div>
+
+        <!-- Intro screen displayed before starting the quiz -->
+        <div class="intro-screen" id="introScreen">
+            <h2>Welcome to Python Quiz Master!</h2>
+            <p>
+                Select a difficulty level above and click Start Quiz to begin. You'll have 30 minutes to complete each
+                quiz. Good luck!
+            </p>
+            <button class="start-btn" id="startBtn">Start Quiz</button>
+        </div>
+
+        <!-- Main quiz container (hidden initially) -->
+        <div class="quiz-container" id="quizContainer">
+            <!-- Display current question number -->
+            <div class="question-number" id="questionNumber">Question 1 of 50</div>
+
+            <!-- Navigation buttons for specific questions -->
+            <div class="question-nav" id="questionNav"></div>
+
+            <!-- Display the current question -->
+            <div class="question" id="question"></div>
+
+            <!-- Options for the current question -->
+            <div class="options" id="options"></div>
+
+            <!-- Progress bar showing quiz completion percentage -->
+            <div class="progress-bar">
+                <div class="progress" id="progressBar" style="width: 0%"></div>
+            </div>
+
+            <!-- Navigation buttons: Previous, Next, Submit -->
+            <div class="navigation">
+                <div class="btn-group">
+                    <button class="btn-secondary" id="prevBtn">Previous</button>
+                    <button class="btn-secondary" id="nextBtn">Next</button>
+                </div>
+                <button class="btn-success" id="submitBtn">Submit Quiz</button>
+            </div>
+        </div>
+
+        <!-- Results container displayed after quiz submission -->
+        <div class="results-container" id="resultsContainer">
+            <h2>Quiz Results</h2>
+            <div class="score" id="score">0%</div> <!-- Display quiz score -->
+            <div class="score-details" id="scoreDetails"></div> <!-- Display detailed results -->
+            <button class="start-btn" id="restartBtn">Try Another Quiz</button>
+        </div>
+    </div>
+
+    <!-- Link to external JavaScript files -->
+    <script src="script.js"></script> <!-- Main quiz logic -->
+    <script src="qustion.js"></script> <!-- Question data -->
+</body>
+
+</html>

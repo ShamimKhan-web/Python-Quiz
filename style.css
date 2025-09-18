@@ -1,0 +1,587 @@
+/* =======================
+   Root Variables
+   ======================= */
+:root {
+    /* Color palette and theme variables */
+         /* Question background overlay */
+    --primary: #1abc9c;         /* Main accent color (greenish) */
+    --secondary: #16a085;       /* Secondary accent color */
+    --success: #2ecc71;         /* Correct answer color (green) */
+    --danger: #e74c3c;          /* Wrong answer color (red) */
+    --warning: #f39c12;         /* Warning color (orange) */
+    --info: #3498db;            /* Info color (blue) */
+    --light: #ecf0f1;           /* Light text/background */
+    --dark: #2c3e50;            /* Dark text/background */
+    --bg-dark: #121212;         /* Main background color */
+    --card-bg: #1e1e1e;         /* Card/container background */
+    --text-light: #ddd;         /* Light text */
+    --text-muted: #888;         /* Muted text color */
+    --border-color: #333;       /* Default border color */
+    --hover-bg: #16a085;        /* Hover background for buttons */
+}
+
+/* =======================
+   Global Reset & Typography
+   ======================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Include padding & border in element width */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: var(--bg-dark);   /* Dark background for body */
+    min-height: 100vh;            /* Full viewport height */
+    display: flex;
+    justify-content: center;       /* Center horizontally */
+    align-items: flex-start;       /* Align top */
+    padding: 30px 20px;
+    color: var(--text-light);      /* Default text color */
+}
+
+/* =======================
+   Container & Layout
+   ======================= */
+.container {
+    width: 100%;
+    max-width: 960px;             /* Max container width */
+    background: var(--card-bg);   /* Card background */
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+    padding: 25px 30px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;                    /* Space between child elements */
+}
+
+/* =======================
+   Header Section
+   ======================= */
+.header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.header h1 {
+    font-size: 2.6rem;
+    color: var(--primary);
+    margin-bottom: 6px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.header p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+}
+
+/* =======================
+   Timer
+   ======================= */
+.timer-container {
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--primary);
+    user-select: none;           /* Prevent text selection */
+    margin-bottom: 10px;
+}
+
+/* Timer states */
+.timer-warning {
+    color: var(--warning);
+}
+
+.timer-danger {
+    color: var(--danger);
+    animation: pulse 1s infinite;
+}
+
+/* Pulse animation for urgent timer */
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* =======================
+   Quiz Selector Buttons
+   ======================= */
+.quiz-selector {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.quiz-btn {
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    padding: 12px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.quiz-btn:hover,
+.quiz-btn.active {
+    background: var(--primary);
+    color: var(--bg-dark);
+    box-shadow: 0 4px 12px var(--primary);
+    transform: translateY(-2px);
+}
+
+/* =======================
+   Intro Screen
+   ======================= */
+.intro-screen {
+    text-align: center;
+    padding: 30px 20px;
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    background: #0f0f0f;
+    user-select: none;
+}
+
+.intro-screen h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: var(--primary);
+}
+
+.intro-screen p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* Start quiz button */
+.start-btn {
+    background: var(--primary);
+    border: none;
+    color: var(--bg-dark);
+    padding: 15px 50px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    user-select: none;
+}
+
+.start-btn:hover {
+    background: var(--secondary);
+}
+
+/* =======================
+   Quiz Container
+   ======================= */
+.quiz-container {
+    display: none; /* Hidden initially */
+    flex-direction: column;
+    gap: 15px;
+}
+
+.quiz-container.active {
+    display: flex;
+}
+
+/* Question text & number */
+.question-number {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    user-select: none;
+}
+
+.question {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: var(--primary);
+    user-select: text;
+}
+
+/* =======================
+   Options
+   ======================= */
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+/* Each option */
+.option {
+    display: flex;
+    align-items: center;
+    background: #222;
+    padding: 14px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+    user-select: none;
+    color: var(--text-light);
+}
+
+/* Option hover & states */
+.option:hover {
+    background: var(--secondary);
+    border-color: var(--primary);
+    transform: translateX(5px);
+}
+
+.option.selected {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--bg-dark);
+}
+
+.option.correct {
+    background: var(--success);
+    border-color: var(--success);
+    color: #fff;
+    cursor: default;
+}
+
+.option.wrong {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+    cursor: default;
+}
+
+/* Input inside options */
+.option input {
+    margin-right: 15px;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.option input:disabled {
+    cursor: default;
+}
+
+/* =======================
+   Navigation Buttons
+   ======================= */
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Generic button style */
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    user-select: none;
+    color: var(--bg-dark);
+    background: var(--primary);
+    box-shadow: 0 4px 12px var(--primary);
+}
+
+button:disabled {
+    background: #555;
+    cursor: not-allowed;
+    box-shadow: none;
+    color: #aaa;
+}
+
+button:hover:not(:disabled) {
+    background: var(--secondary);
+    box-shadow: 0 6px 18px var(--secondary);
+    transform: translateY(-2px);
+}
+
+/* Button variations */
+.btn-secondary {
+    flex: 1;
+    width: 49%;
+    background: var(--secondary);
+    color: var(--bg-dark);
+    box-shadow: 0 4px 12px var(--secondary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: var(--primary);
+    box-shadow: 0 6px 18px var(--primary);
+}
+
+.btn-success {
+    width: 100%;
+    background: var(--success);
+    color: #fff;
+    box-shadow: 0 4px 12px var(--success);
+}
+
+.btn-success:hover:not(:disabled) {
+    background: #27ae60;
+    box-shadow: 0 6px 18px #27ae60;
+}
+
+.btn-group {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+}
+
+/* =======================
+   Results Container
+   ======================= */
+.results-container {
+    display: none;
+    text-align: center;
+    padding: 30px 20px;
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    background: #0f0f0f;
+    user-select: none;
+}
+
+.results-container.active {
+    display: block;
+}
+
+.score {
+    font-size: 3rem;
+    margin: 20px 0;
+    font-weight: 700;
+    background: linear-gradient(90deg, #00dbde, #fc00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent; /* Fallback */
+    user-select: text;
+}
+
+.score-details {
+    margin-bottom: 30px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    user-select: text;
+}
+
+/* =======================
+   Progress Bar
+   ======================= */
+.progress-bar {
+    height: 12px;
+    background: #333;
+    border-radius: 6px;
+    margin: 20px 0;
+    overflow: hidden;
+    user-select: none;
+}
+
+.progress {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 6px;
+    transition: width 0.5s ease;
+}
+
+/* =======================
+   Question Navigation
+   ======================= */
+.question-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 15px;
+    user-select: none;
+}
+
+.question-nav button {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 50%;
+    background: #222;
+    color: var(--text-muted);
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+/* Question nav states */
+.question-nav button:hover:not(.active):not(.answered):not(.unanswered) {
+    background: var(--secondary);
+    color: var(--bg-dark);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.question-nav button.active {
+    background: var(--primary);
+    color: var(--bg-dark);
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px var(--primary);
+    cursor: default;
+    transform: none;
+}
+
+.question-nav button.answered {
+    background: var(--success);
+    color: var(--bg-dark);
+    border-color: var(--success);
+    box-shadow: 0 4px 12px var(--success);
+}
+
+.question-nav button.notselected {
+    background: var(--border-color);
+    color: #1abc9c;
+    border-color: var(--secondary);
+    box-shadow: 0 4px 12px var(--hover-bg);
+}
+
+.question-nav button.unanswered {
+    background: var(--warning);
+    color: var(--bg-dark);
+    border-color: var(--warning);
+    box-shadow: 0 4px 12px var(--warning);
+}
+
+.question-nav button.wrong {
+    background: var(--danger);
+    color: var(--bg-dark);
+    border-color: var(--danger);
+    box-shadow: 0 4px 12px var(--danger);
+}
+
+/* =======================
+   Responsive Design
+   ======================= */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px 15px 30px;
+    }
+
+    .header h1 {
+        font-size: 2rem;
+    }
+
+    .question {
+        font-size: 1.3rem;
+    }
+
+    .navigation {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .btn-secondary {
+        width: 48%;
+    }
+
+    .question-nav button {
+        width: 30px;
+        height: 30px;
+        font-size: 0.9rem;
+    }
+}
+
+
+/* Loader wrapper */
+#loader-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #1e1e1e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+/* Hide class */
+#loader-wrapper.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* From Uiverse.io by PriyanshuGupta28 */
+.ai-matrix-loader {
+  width: 120px;
+  height: 160px;
+  margin: 30px auto;
+  position: relative;
+  perspective: 800px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.digit {
+  color: #1abc9c;
+  font-family: monospace;
+  font-size: 18px;
+  text-align: center;
+  text-shadow: 0 0 5px #00ff88;
+  animation:
+    matrix-fall 2s infinite,
+    matrix-flicker 0.5s infinite;
+  opacity: 0;
+}
+
+.digit:nth-child(1) { animation-delay: 0.1s; }
+.digit:nth-child(2) { animation-delay: 0.3s; }
+.digit:nth-child(3) { animation-delay: 0.5s; }
+.digit:nth-child(4) { animation-delay: 0.7s; }
+.digit:nth-child(5) { animation-delay: 0.9s; }
+.digit:nth-child(6) { animation-delay: 1.1s; }
+.digit:nth-child(7) { animation-delay: 1.3s; }
+.digit:nth-child(8) { animation-delay: 1.5s; }
+
+.glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle, rgba(0, 255, 136, 0.1) 0%, transparent 70%);
+  animation: matrix-pulse 2s infinite;
+}
+
+@keyframes matrix-fall {
+  0% { transform: translateY(-50px) rotateX(90deg); opacity: 0; }
+  20%, 80% { transform: translateY(0) rotateX(0deg); opacity: 0.8; }
+  100% { transform: translateY(50px) rotateX(-90deg); opacity: 0; }
+}
+
+@keyframes matrix-flicker {
+  0%, 19%, 21%, 100% { opacity: 0.8; }
+  20% { opacity: 0.2; }
+}
+
+@keyframes matrix-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+}
